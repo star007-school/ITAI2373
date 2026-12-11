@@ -1,92 +1,67 @@
 # NewsBot Intelligence System 2.0 – User Guide
 
-**Developer:** Star Yarbrough  
-**Course:** ITAI 2373  
+**Developer:** Star Yarbrough
+**Course:** ITAI 2373
 **Instructor:** Professor Sridhar Ganti
 
 ## 1. Introduction
 
 NewsBot Intelligence System 2.0 is an AI-powered news analysis system designed to help users discover, classify, summarize, translate, and analyze news articles.
 
-This guide explains how to access the system and use its primary features without requiring advanced programming knowledge.
+This guide explains how to access and use the system without requiring advanced programming knowledge.
 
 ## 2. Getting Started
 
 ### Requirements
-
-- A Google account
-- Access to Google Colab
+- Google account
+- Google Colab
 - Internet connection
 - NewsBot 2.0 project notebook
 - BBC News Train.csv dataset
 
 ### Setup Instructions
-
-1. Download the NewsBot 2.0 notebook and dataset from the GitHub repository.
+1. Download the project notebook and dataset.
 2. Visit https://colab.research.google.com/.
-3. Select File and Upload Notebook.
+3. Select File > Upload Notebook.
 4. Upload the NewsBot 2.0 notebook.
 5. Upload the BBC News dataset using the Files panel.
-6. Select Runtime and Change runtime type.
+6. Select Runtime > Change runtime type.
 7. Select a GPU if available.
-8. Execute the notebook cells in order, beginning with Section 1.
-9. Allow the required libraries and pretrained models to download.
-10. Verify that all nine system components are registered before using the integrated system.
+8. Execute the notebook cells in order.
+9. Allow the required libraries and models to download.
+10. Verify that all nine system components are registered.
 
-Initial setup may take several minutes, depending on internet speed and available computing resources.
+Initial setup may take several minutes depending on available computing resources.
 
 ## 3. System Features
 
 ### 3.1 News Classification
-
 NewsBot automatically classifies articles into five categories:
-
 - Business
 - Entertainment
 - Politics
 - Sport
 - Technology
 
-Users can review the predicted category and confidence score to understand how confidently the system classified an article.
+Users can review predicted categories and confidence scores.
 
 ### 3.2 Topic Discovery
-
-Topic discovery identifies recurring themes within the news collection.
-
-Users can explore topic keywords, article groupings, and visualizations generated through LDA and NMF topic modeling.
+Topic discovery identifies recurring themes using LDA and NMF topic modeling. Users can explore topic keywords, article groupings, and generated visualizations.
 
 ### 3.3 Sentiment Analysis
-
-Sentiment analysis identifies the emotional tone of an article.
-
-Results may include positive, negative, and neutral sentiment scores. These scores can help users examine how events, organizations, and subjects are represented in news coverage.
+Sentiment analysis identifies positive, negative, and neutral emotional tones within news articles.
 
 ### 3.4 Entity Relationship Mapping
-
-NewsBot identifies people, organizations, locations, and other named entities mentioned in articles.
-
-Entity relationship visualizations allow users to explore associations between frequently mentioned entities.
-
-These relationships represent associations within the text and should not be interpreted as verified causal connections.
+NewsBot identifies people, organizations, and locations mentioned in articles. Relationship graphs display textual associations between entities rather than verified causal relationships.
 
 ### 3.5 Article Summarization
-
-Users can generate shorter versions of lengthy news articles.
-
-Extractive summarization selects sentences from the original article, while abstractive summarization generates condensed text using a pretrained language model.
-
-Users should review generated summaries before relying on them for important decisions.
+Extractive summarization selects sentences from original articles. Abstractive summarization generates condensed text using a pretrained language model. Users should verify important information in generated summaries.
 
 ### 3.6 Semantic Search
-
-Semantic search allows users to locate articles based on their meaning rather than exact keyword matches.
-
-For example, a search for economic growth may retrieve articles discussing financial markets, inflation, and economic development.
+Semantic search retrieves articles based on meaning rather than exact keyword matches. For example, searching for economic growth may retrieve articles about inflation and financial markets.
 
 ### 3.7 Content Enhancement
-
-Content enhancement provides additional information about an article, including:
-
+Content enhancement provides:
 - Important keywords
 - Statistical references
 - Related articles
@@ -97,19 +72,20 @@ Content enhancement provides additional information about an article, including:
 Internal claim comparisons do not replace independent fact-checking.
 
 ### 3.8 Multilingual Analysis
-
 NewsBot supports language detection, translation, and cross-lingual analysis.
 
-The demonstrated languages include English, Spanish, French, German, Italian, and Portuguese.
-
-Users can translate articles into English for further analysis or translate English content into another supported language.
+Demonstrated languages include:
+- English
+- Spanish
+- French
+- German
+- Italian
+- Portuguese
 
 ### 3.9 Conversational Interface
+Users can interact with NewsBot through natural language requests.
 
-The conversational interface allows users to interact with NewsBot through natural language requests.
-
-Example requests include:
-
+Example queries:
 - Find articles about economic growth.
 - Summarize articles about technology.
 - Analyze sentiment in sports news.
@@ -117,97 +93,48 @@ Example requests include:
 - Explain the main topics in political news.
 - Translate technology news into Spanish.
 
-The system identifies the intended task, retrieves relevant information, and generates a response.
-
 Conversation history supports contextual follow-up questions.
 
 ## 4. Step-by-Step Tutorials
 
-The project notebook contains seven sections that demonstrate the system's development and functionality.
-
 ### Tutorial 1: Environment Setup
-
-Open Section 1 of the notebook.
-
-Execute the installation, import, configuration, and dataset preparation cells.
-
-Confirm that the dataset and system architecture have been initialized before continuing.
+Execute Section 1 of the notebook to install dependencies, configure the system, and prepare the dataset.
 
 ### Tutorial 2: Advanced Content Analysis
-
-Open Section 2.
-
-Execute the classification, topic modeling, sentiment analysis, and entity relationship mapping cells.
-
-Review the generated predictions, statistical results, and visualizations.
+Execute Section 2 to explore classification, topic modeling, sentiment analysis, and entity relationship mapping. Review the generated predictions and visualizations.
 
 ### Tutorial 3: Language Understanding
-
-Open Section 3.
-
-Execute the summarization, semantic search, and content enhancement cells.
-
-Review the generated summaries and related article results.
-
-Try modifying an example search query to explore a different subject.
+Execute Section 3 to explore summarization, semantic search, and content enhancement. Modify example search queries to explore different subjects.
 
 ### Tutorial 4: Multilingual Intelligence
-
-Open Section 4.
-
-Execute the multilingual processing cells.
-
-Review the language detection and translation examples.
-
-Compare the original text with its translated version and examine the available translation quality indicators.
+Execute Section 4 to explore language detection, translation, and cross-lingual analysis. Compare original and translated text.
 
 ### Tutorial 5: Conversational Interaction
+Execute Section 5 to initialize the conversational interface.
 
-Open Section 5.
+Example command:
 
-Initialize the conversational interface and execute the demonstration queries.
+    conversation.process_query("Find articles about economic growth")
 
-After initialization, users can enter a custom request in a new code cell.
-
-```python
-conversation.process_query("Find articles about economic growth")
-```
-
-Users can replace the example request with another question or topic.
+Replace the example request with another question or topic.
 
 ### Tutorial 6: Integrated Article Analysis
+Execute Section 6 to initialize the integrated system.
 
-Open Section 6.
+Analyze an individual article:
 
-Execute the integrated system initialization and testing cells.
+    newsbot2.comprehensive_analysis(df["Text"].iloc[0])
 
-Users can analyze an article from the existing dataset using:
+Analyze multiple articles:
 
-```python
-newsbot2.comprehensive_analysis(df["Text"].iloc[0])
-```
+    newsbot2.batch_analysis(df["Text"].head(5).tolist())
 
-Users can also analyze a collection of articles:
-
-```python
-newsbot2.batch_analysis(df["Text"].head(5).tolist())
-```
-
-Review the returned analysis results, including classification, sentiment, entities, and contextual information.
+Review classification, sentiment, entities, and contextual information.
 
 ### Tutorial 7: System Evaluation
-
-Open Section 7.
-
-Execute the evaluation cells to review classification performance, topic assignment coverage, summarization measurements, and system testing results.
-
-Review the generated charts and evaluation reports.
+Execute Section 7 to review classification performance, topic assignment coverage, summarization measurements, and system testing results.
 
 ## 5. Exporting Results
-
-NewsBot generates reports, visualizations, and structured analysis results throughout the notebook.
-
-To download generated files:
 
 1. Open the Files panel in Google Colab.
 2. Locate the configured results directory.
@@ -215,83 +142,63 @@ To download generated files:
 4. Select the three-dot menu beside the file.
 5. Select Download.
 
-Users can save these files for research, presentations, documentation, or further analysis.
-
-Generated files should be downloaded before disconnecting from the Colab runtime because temporary session files may be lost.
+Download important files before disconnecting from the Colab runtime because temporary files may be lost.
 
 ## 6. Frequently Asked Questions
 
-### Do I need programming experience to use NewsBot?
-
-Advanced programming experience is not required to execute the existing notebook. Basic familiarity with Google Colab is helpful when modifying example queries or troubleshooting errors.
+### Do I need programming experience?
+Advanced programming experience is not required to execute the notebook. Basic familiarity with Google Colab is helpful.
 
 ### Is NewsBot free to use?
-
-The academic prototype uses open-source libraries and pretrained models without requiring a paid external API. Computing resources and future commercial deployment may introduce additional costs.
+The prototype uses open-source libraries and pretrained models without requiring paid external APIs. Computing and future deployment may introduce additional costs.
 
 ### Why is the system taking a long time to load?
-
-Several pretrained language models must be downloaded and initialized. Semantic embedding generation and multilingual translation can also require significant processing time.
-
-GPU acceleration may improve performance.
+Pretrained models require time to download and initialize. Semantic embedding generation and translation may also require significant processing time. GPU acceleration may improve performance.
 
 ### Why am I receiving a NameError?
+A required variable or component may not have been initialized. Return to earlier notebook sections and execute the required cells in order.
 
-A NameError may occur when a required variable or component has not been initialized.
-
-Return to the earlier notebook sections and execute the required cells in order.
-
-Changing or restarting the runtime clears previously initialized variables and models.
+### What happens if I restart the runtime?
+Previously initialized variables and models are cleared. Required components must be initialized again.
 
 ### What should I do if a component is missing?
-
-Review the component registration output and execute the corresponding initialization cell.
-
-Verify that the correct component name is used during registration.
+Execute the corresponding initialization cell and verify that the correct component name is used during registration.
 
 ### Can NewsBot analyze articles in other languages?
-
-Yes. The multilingual component supports language detection and translation. However, classification and sentiment analysis primarily rely on English-language processing after translation.
+Yes. NewsBot supports language detection and translation. Classification and sentiment analysis primarily rely on English-language processing after translation.
 
 ### Can NewsBot detect misinformation?
-
-NewsBot can identify related articles and compare certain numerical claims within its dataset. It cannot independently determine whether an article is factually accurate.
-
-External verification is recommended.
+NewsBot can compare certain numerical claims within its dataset but cannot independently verify factual accuracy.
 
 ### Can NewsBot analyze live news?
+The current prototype analyzes the supplied dataset and user-provided text. Live news integration is a potential future enhancement.
 
-The current prototype primarily analyzes the supplied dataset and user-provided text. Live news integration is a potential future enhancement.
-
-### Can NewsBot track news from a specific date?
-
-Reliable date-based analysis requires publication dates. The current BBC News dataset has limited temporal metadata, which restricts historical trend analysis.
+### Can NewsBot analyze historical trends?
+Reliable historical analysis requires publication dates. The current dataset has limited temporal metadata.
 
 ### Are the results always accurate?
-
-No. AI-generated classifications, summaries, translations, and sentiment scores may contain errors.
-
-Users should verify important information and apply independent judgment.
+No. Automated classifications, summaries, translations, and sentiment scores may contain errors. Important information should be independently verified.
 
 ## 7. Responsible Use
 
-NewsBot 2.0 is intended for educational, research, and analytical purposes.
+NewsBot is intended for educational, research, and analytical purposes.
 
 Users should:
-
 - Verify important information using reliable sources.
-- Avoid submitting confidential or sensitive information.
-- Recognize potential bias in source articles and AI models.
+- Avoid submitting confidential information.
+- Recognize potential data and model bias.
 - Review generated summaries and translations.
-- Avoid treating automated analysis as a replacement for professional judgment.
+- Apply independent judgment when interpreting results.
 
-## 8. Demonstration and Additional Resources
+## 8. Additional Resources
 
-The final project notebook contains executed examples, generated visualizations, and system testing results demonstrating the primary NewsBot capabilities.
+The project notebook contains executed examples, visualizations, and system testing results.
 
-The accompanying final project presentation provides an overview of the system architecture, functionality, evaluation results, and potential business applications.
-
-Additional project resources include the technical documentation, executive summary, and reflective journal.
+Additional project resources include:
+- Technical Documentation
+- Executive Summary
+- Reflective Journal
+- Final Project Presentation
 
 ## 9. AI Assistance Disclosure
 
@@ -303,4 +210,4 @@ The project notebook was executed and reviewed by Star Yarbrough.
 
 NewsBot Intelligence System 2.0 provides an accessible approach to exploring advanced natural language processing techniques through an integrated news analysis system.
 
-By following this guide and the accompanying notebook tutorials, users can explore automated classification, topic discovery, sentiment analysis, summarization, semantic search, multilingual processing, and conversational interaction.
+Users can explore automated classification, topic discovery, sentiment analysis, summarization, semantic search, multilingual processing, and conversational interaction.
