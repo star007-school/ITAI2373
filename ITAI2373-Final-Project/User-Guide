@@ -1,0 +1,306 @@
+# NewsBot Intelligence System 2.0 – User Guide
+
+**Developer:** Star Yarbrough  
+**Course:** ITAI 2373  
+**Instructor:** Professor Sridhar Ganti
+
+## 1. Introduction
+
+NewsBot Intelligence System 2.0 is an AI-powered news analysis system designed to help users discover, classify, summarize, translate, and analyze news articles.
+
+This guide explains how to access the system and use its primary features without requiring advanced programming knowledge.
+
+## 2. Getting Started
+
+### Requirements
+
+- A Google account
+- Access to Google Colab
+- Internet connection
+- NewsBot 2.0 project notebook
+- BBC News Train.csv dataset
+
+### Setup Instructions
+
+1. Download the NewsBot 2.0 notebook and dataset from the GitHub repository.
+2. Visit https://colab.research.google.com/.
+3. Select File and Upload Notebook.
+4. Upload the NewsBot 2.0 notebook.
+5. Upload the BBC News dataset using the Files panel.
+6. Select Runtime and Change runtime type.
+7. Select a GPU if available.
+8. Execute the notebook cells in order, beginning with Section 1.
+9. Allow the required libraries and pretrained models to download.
+10. Verify that all nine system components are registered before using the integrated system.
+
+Initial setup may take several minutes, depending on internet speed and available computing resources.
+
+## 3. System Features
+
+### 3.1 News Classification
+
+NewsBot automatically classifies articles into five categories:
+
+- Business
+- Entertainment
+- Politics
+- Sport
+- Technology
+
+Users can review the predicted category and confidence score to understand how confidently the system classified an article.
+
+### 3.2 Topic Discovery
+
+Topic discovery identifies recurring themes within the news collection.
+
+Users can explore topic keywords, article groupings, and visualizations generated through LDA and NMF topic modeling.
+
+### 3.3 Sentiment Analysis
+
+Sentiment analysis identifies the emotional tone of an article.
+
+Results may include positive, negative, and neutral sentiment scores. These scores can help users examine how events, organizations, and subjects are represented in news coverage.
+
+### 3.4 Entity Relationship Mapping
+
+NewsBot identifies people, organizations, locations, and other named entities mentioned in articles.
+
+Entity relationship visualizations allow users to explore associations between frequently mentioned entities.
+
+These relationships represent associations within the text and should not be interpreted as verified causal connections.
+
+### 3.5 Article Summarization
+
+Users can generate shorter versions of lengthy news articles.
+
+Extractive summarization selects sentences from the original article, while abstractive summarization generates condensed text using a pretrained language model.
+
+Users should review generated summaries before relying on them for important decisions.
+
+### 3.6 Semantic Search
+
+Semantic search allows users to locate articles based on their meaning rather than exact keyword matches.
+
+For example, a search for economic growth may retrieve articles discussing financial markets, inflation, and economic development.
+
+### 3.7 Content Enhancement
+
+Content enhancement provides additional information about an article, including:
+
+- Important keywords
+- Statistical references
+- Related articles
+- Potential information gaps
+- Recurring themes
+- Internal comparisons of numerical claims
+
+Internal claim comparisons do not replace independent fact-checking.
+
+### 3.8 Multilingual Analysis
+
+NewsBot supports language detection, translation, and cross-lingual analysis.
+
+The demonstrated languages include English, Spanish, French, German, Italian, and Portuguese.
+
+Users can translate articles into English for further analysis or translate English content into another supported language.
+
+### 3.9 Conversational Interface
+
+The conversational interface allows users to interact with NewsBot through natural language requests.
+
+Example requests include:
+
+- Find articles about economic growth.
+- Summarize articles about technology.
+- Analyze sentiment in sports news.
+- Compare business and technology news.
+- Explain the main topics in political news.
+- Translate technology news into Spanish.
+
+The system identifies the intended task, retrieves relevant information, and generates a response.
+
+Conversation history supports contextual follow-up questions.
+
+## 4. Step-by-Step Tutorials
+
+The project notebook contains seven sections that demonstrate the system's development and functionality.
+
+### Tutorial 1: Environment Setup
+
+Open Section 1 of the notebook.
+
+Execute the installation, import, configuration, and dataset preparation cells.
+
+Confirm that the dataset and system architecture have been initialized before continuing.
+
+### Tutorial 2: Advanced Content Analysis
+
+Open Section 2.
+
+Execute the classification, topic modeling, sentiment analysis, and entity relationship mapping cells.
+
+Review the generated predictions, statistical results, and visualizations.
+
+### Tutorial 3: Language Understanding
+
+Open Section 3.
+
+Execute the summarization, semantic search, and content enhancement cells.
+
+Review the generated summaries and related article results.
+
+Try modifying an example search query to explore a different subject.
+
+### Tutorial 4: Multilingual Intelligence
+
+Open Section 4.
+
+Execute the multilingual processing cells.
+
+Review the language detection and translation examples.
+
+Compare the original text with its translated version and examine the available translation quality indicators.
+
+### Tutorial 5: Conversational Interaction
+
+Open Section 5.
+
+Initialize the conversational interface and execute the demonstration queries.
+
+After initialization, users can enter a custom request in a new code cell.
+
+```python
+conversation.process_query("Find articles about economic growth")
+```
+
+Users can replace the example request with another question or topic.
+
+### Tutorial 6: Integrated Article Analysis
+
+Open Section 6.
+
+Execute the integrated system initialization and testing cells.
+
+Users can analyze an article from the existing dataset using:
+
+```python
+newsbot2.comprehensive_analysis(df["Text"].iloc[0])
+```
+
+Users can also analyze a collection of articles:
+
+```python
+newsbot2.batch_analysis(df["Text"].head(5).tolist())
+```
+
+Review the returned analysis results, including classification, sentiment, entities, and contextual information.
+
+### Tutorial 7: System Evaluation
+
+Open Section 7.
+
+Execute the evaluation cells to review classification performance, topic assignment coverage, summarization measurements, and system testing results.
+
+Review the generated charts and evaluation reports.
+
+## 5. Exporting Results
+
+NewsBot generates reports, visualizations, and structured analysis results throughout the notebook.
+
+To download generated files:
+
+1. Open the Files panel in Google Colab.
+2. Locate the configured results directory.
+3. Find the desired report or visualization.
+4. Select the three-dot menu beside the file.
+5. Select Download.
+
+Users can save these files for research, presentations, documentation, or further analysis.
+
+Generated files should be downloaded before disconnecting from the Colab runtime because temporary session files may be lost.
+
+## 6. Frequently Asked Questions
+
+### Do I need programming experience to use NewsBot?
+
+Advanced programming experience is not required to execute the existing notebook. Basic familiarity with Google Colab is helpful when modifying example queries or troubleshooting errors.
+
+### Is NewsBot free to use?
+
+The academic prototype uses open-source libraries and pretrained models without requiring a paid external API. Computing resources and future commercial deployment may introduce additional costs.
+
+### Why is the system taking a long time to load?
+
+Several pretrained language models must be downloaded and initialized. Semantic embedding generation and multilingual translation can also require significant processing time.
+
+GPU acceleration may improve performance.
+
+### Why am I receiving a NameError?
+
+A NameError may occur when a required variable or component has not been initialized.
+
+Return to the earlier notebook sections and execute the required cells in order.
+
+Changing or restarting the runtime clears previously initialized variables and models.
+
+### What should I do if a component is missing?
+
+Review the component registration output and execute the corresponding initialization cell.
+
+Verify that the correct component name is used during registration.
+
+### Can NewsBot analyze articles in other languages?
+
+Yes. The multilingual component supports language detection and translation. However, classification and sentiment analysis primarily rely on English-language processing after translation.
+
+### Can NewsBot detect misinformation?
+
+NewsBot can identify related articles and compare certain numerical claims within its dataset. It cannot independently determine whether an article is factually accurate.
+
+External verification is recommended.
+
+### Can NewsBot analyze live news?
+
+The current prototype primarily analyzes the supplied dataset and user-provided text. Live news integration is a potential future enhancement.
+
+### Can NewsBot track news from a specific date?
+
+Reliable date-based analysis requires publication dates. The current BBC News dataset has limited temporal metadata, which restricts historical trend analysis.
+
+### Are the results always accurate?
+
+No. AI-generated classifications, summaries, translations, and sentiment scores may contain errors.
+
+Users should verify important information and apply independent judgment.
+
+## 7. Responsible Use
+
+NewsBot 2.0 is intended for educational, research, and analytical purposes.
+
+Users should:
+
+- Verify important information using reliable sources.
+- Avoid submitting confidential or sensitive information.
+- Recognize potential bias in source articles and AI models.
+- Review generated summaries and translations.
+- Avoid treating automated analysis as a replacement for professional judgment.
+
+## 8. Demonstration and Additional Resources
+
+The final project notebook contains executed examples, generated visualizations, and system testing results demonstrating the primary NewsBot capabilities.
+
+The accompanying final project presentation provides an overview of the system architecture, functionality, evaluation results, and potential business applications.
+
+Additional project resources include the technical documentation, executive summary, and reflective journal.
+
+## 9. AI Assistance Disclosure
+
+ChatGPT was used to assist with code development, troubleshooting, technical explanations, and documentation preparation.
+
+The project notebook was executed and reviewed by Star Yarbrough.
+
+## 10. Conclusion
+
+NewsBot Intelligence System 2.0 provides an accessible approach to exploring advanced natural language processing techniques through an integrated news analysis system.
+
+By following this guide and the accompanying notebook tutorials, users can explore automated classification, topic discovery, sentiment analysis, summarization, semantic search, multilingual processing, and conversational interaction.
